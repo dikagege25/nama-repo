@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atlas General Store</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0b111d;
+        --muted: #98a0bd;
+        --card: #0f1528;
+        --surface: #090e18;
+        --accent: #29b6f6;
+        --accent-2: #6ee7ff;
+        --line: rgba(255, 255, 255, 0.07);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+        background: radial-gradient(circle at 20% 18%, rgba(41, 182, 246, 0.12), transparent 30%),
+          radial-gradient(circle at 78% 8%, rgba(110, 231, 255, 0.1), transparent 34%),
+          linear-gradient(150deg, #05070f, #0c1322 48%, #05070f);
+        color: #e5e7eb;
+        margin: 0;
+        line-height: 1.65;
+        text-rendering: optimizeLegibility;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        letter-spacing: -0.01em;
+      }
+      p {
+        color: #c9d4e5;
+      }
+      a {
+        text-decoration: none;
+      }
+      .nav-link {
+        color: #cbd5e1;
+        letter-spacing: 0.02em;
+      }
+      .nav-link:hover,
+      .nav-link:focus {
+        color: #fff;
+      }
+      .badge-soft {
+        background: rgba(41, 182, 246, 0.16);
+        color: #e0f7ff;
+        border: 1px solid rgba(41, 182, 246, 0.32);
+        border-radius: 999px;
+        padding: 0.35rem 0.8rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.02em;
+      }
+      .btn-accent {
+        background: linear-gradient(135deg, #29b6f6, #6ee7ff);
+        color: #04101f;
+        border: none;
+        padding: 0.75rem 1.4rem;
+        font-weight: 700;
+        border-radius: 0.9rem;
+        box-shadow: 0 15px 45px rgba(41, 182, 246, 0.25);
+      }
+      .btn-outline {
+        color: #e5e7eb;
+        border: 1px solid var(--line);
+        padding: 0.75rem 1.4rem;
+        font-weight: 600;
+        border-radius: 0.9rem;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .card-glass {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--line);
+        border-radius: 1.25rem;
+        padding: 1.4rem;
+        height: 100%;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 18px rgba(167, 139, 250, 0.15);
+        transition: transform 220ms ease, border-color 200ms ease, box-shadow 220ms ease;
+      }
+      .card-glass:hover {
+        transform: translateY(-6px);
+        border-color: rgba(167, 139, 250, 0.35);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 22px rgba(167, 139, 250, 0.25);
+      }
+      .blog-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        padding: 0.9rem 1rem;
+        min-height: 150px;
+        transition: transform 160ms ease, border-color 200ms ease, box-shadow 200ms ease,
+          background 200ms ease;
+        cursor: pointer;
+      }
+      .blog-card h5 {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.22;
+      }
+      .blog-card p {
+        margin: 0;
+        flex: 1;
+        font-size: 0.92rem;
+        line-height: 1.45;
+      }
+      .blog-card .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: 0.86rem;
+      }
+      .blog-card .meta a {
+        color: #e0f2fe;
+        font-weight: 600;
+        transition: color 160ms ease;
+      }
+      .blog-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(167, 139, 250, 0.35);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), 0 0 20px rgba(167, 139, 250, 0.2);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .blog-card:hover .meta a {
+        color: #c4b5fd;
+      }
+      .blog-card:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+        padding: 0.5rem 0 2rem;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.45;
+        mix-blend-mode: screen;
+      }
+      .orb.teal {
+        background: #14b8a6;
+        width: 340px;
+        height: 340px;
+        top: -120px;
+        left: -80px;
+      }
+      .orb.amber {
+        background: #f97316;
+        width: 420px;
+        height: 420px;
+        bottom: -160px;
+        right: -100px;
+      }
+      .hero h1 {
+        font-size: clamp(2.4rem, 4vw, 3.6rem);
+        line-height: 1.1;
+        color: #f8fafc;
+      }
+      .hero p.lead {
+        color: #cbd5e1;
+        max-width: 640px;
+      }
+      .stat {
+        color: #f1f5f9;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+      .stat small {
+        display: block;
+        color: #94a3b8;
+        font-weight: 500;
+        margin-top: 0.1rem;
+      }
+      .product-card {
+        border-radius: 1.1rem;
+        overflow: hidden;
+        background: #0e1228;
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25), 0 0 16px rgba(167, 139, 250, 0.15);
+      }
+      .product-card img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+      }
+      .product-info {
+        padding: 1.1rem 1.2rem 1.3rem;
+      }
+      .product-title {
+        font-weight: 700;
+        color: #f8fafc;
+        margin-bottom: 0.35rem;
+      }
+      .price {
+        color: var(--accent-2);
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+      .pill {
+        display: inline-block;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        border: 1px solid var(--line);
+        color: #bceeff;
+        margin-right: 0.35rem;
+      }
+      .section-title {
+        color: #e2e8f0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        font-family: 'Playfair Display', 'Space Grotesk', serif;
+      }
+      .divider {
+        width: 52px;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #29b6f6, #6ee7ff);
+        margin: 0.4rem 0 1.2rem;
+      }
+      .hero-carousel {
+        border-radius: 1.6rem;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35), 0 0 14px rgba(163, 220, 255, 0.15);
+      }
+      .hero-slide {
+        position: relative;
+        min-height: 180px;
+        max-height: 220px;
+        display: flex;
+        align-items: center;
+        background-size: cover;
+        background-position: center;
+        isolation: isolate;
+        padding: 1rem 1.2rem;
+      }
+      .hero-slide::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          120deg,
+          rgba(6, 11, 22, 0.8) 40%,
+          rgba(6, 11, 22, 0.2)
+        );
+        z-index: 0;
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 620px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .hero-tag {
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.18);
+        color: #e0f2fe;
+        padding: 0.45rem 0.9rem;
+        display: inline-flex;
+        gap: 0.35rem;
+        align-items: center;
+        font-weight: 600;
+      }
+      .hero-indicators button {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        color: #94a3b8;
+      }
+      .floaty {
+        animation: floaty 6s ease-in-out infinite;
+      }
+      .page-wrap {
+        width: 100%;
+        max-width: 540px;
+        margin: 0 auto;
+        padding: 12px 14px 20px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(9, 14, 24, 0.85);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      }
+      .navbar-glass {
+        background: rgba(7, 11, 18, 0.9);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+      }
+      .navbar-brand {
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-family: 'Playfair Display', 'Space Grotesk', serif;
+        font-size: 1.1rem;
+      }
+      .navbar-nav .nav-link {
+        position: relative;
+        padding: 0.4rem 0.2rem;
+        margin: 0 0.45rem;
+        transition: color 180ms ease;
+      }
+      .navbar-nav .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, #29b6f6, #6ee7ff);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 180ms ease;
+        opacity: 0.8;
+      }
+      .navbar-nav .nav-link:hover::after,
+      .navbar-nav .nav-link:focus::after {
+        transform: scaleX(1);
+      }
+      .accordion-item {
+        background: transparent;
+      }
+      .accordion-button {
+        background: rgba(255, 255, 255, 0.03);
+        color: #e5e7eb;
+        border: none;
+      }
+      .accordion-button:focus {
+        box-shadow: 0 0 0 0.25rem rgba(45, 212, 191, 0.25);
+      }
+      .accordion-button:not(.collapsed) {
+        color: #0e172a;
+        background: rgba(45, 212, 191, 0.16);
+        box-shadow: none;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .touch-ripple {
+        position: fixed;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(
+          circle,
+          rgba(167, 139, 250, 0.35) 0%,
+          rgba(124, 58, 237, 0.1) 60%,
+          rgba(124, 58, 237, 0) 70%
+        );
+        transform: translate(-50%, -50%) scale(0.35);
+        animation: ripple 650ms ease-out forwards;
+        mix-blend-mode: screen;
+      }
+      @keyframes floaty {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      @keyframes ripple {
+        to {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(1.1);
+        }
+      }
+      @media (max-width: 767px) {
+        .hero {
+          padding-top: 1rem;
+          padding-bottom: 2.5rem;
+        }
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+        .hero p.lead {
+          font-size: 1rem;
+        }
+        .card-glass {
+          padding: 1.1rem;
+        }
+        .product-card img {
+          height: 170px;
+        }
+        .product-info {
+          padding: 1rem;
+        }
+        .stat {
+          font-size: 1rem;
+        }
+        .btn {
+          padding: 0.65rem 1.1rem;
+        }
+        .page-wrap {
+          transform: scale(1);
+        }
+        .hero-slide {
+          min-height: 170px;
+          max-height: 220px;
+          padding: 1rem 1.2rem;
+        }
+        .blog-card {
+          padding: 0.8rem 0.9rem;
+          min-height: 130px;
+        }
+        .blog-card h5 {
+          font-size: 0.98rem;
+        }
+        .blog-card p {
+          font-size: 0.9rem;
+        }
+        .blog-card .meta {
+          font-size: 0.82rem;
+        }
+      }
+      @media (max-width: 576px) {
+        body {
+          font-size: 0.95rem;
+        }
+        .container {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+        .hero h1 {
+          font-size: 1.9rem;
+        }
+        .product-card img {
+          height: 150px;
+        }
+        .section-title {
+          font-size: 1.35rem;
+        }
+        .price {
+          font-size: 1rem;
+        }
+        .page-wrap {
+          transform: scale(1);
+        }
+        .hero-slide {
+          min-height: 150px;
+          max-height: 190px;
+          padding: 0.9rem 1.1rem;
+        }
+        .blog-card {
+          padding: 0.75rem 0.85rem;
+          min-height: 120px;
+        }
+        .blog-card h5 {
+          font-size: 0.95rem;
+        }
+        .blog-card p {
+          font-size: 0.88rem;
+        }
+        .blog-card .meta {
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <header class="sticky-top navbar-glass">
+        <div class="container">
+          <nav class="navbar navbar-expand-lg navbar-dark py-3">
+            <a class="navbar-brand" href="#">DREAM_STORE</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="#collections">Koleksi</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#services">Layanan</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#newsletter">Berita</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#faq">FAQ</a>
+                </li>
+                <li class="nav-item ms-lg-3">
+                  <a class="btn btn-accent" href="#collections">Belanja</a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <section class="hero py-4">
+        <div class="container position-relative">
+          <div
+            id="heroCarousel"
+            class="carousel slide hero-carousel reveal"
+            data-bs-ride="carousel"
+            data-bs-interval="5500"
+          >
+            <div class="carousel-indicators hero-indicators">
+              <button
+                type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide-to="0"
+                class="active"
+                aria-current="true"
+                aria-label="Slide 1"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide-to="1"
+                aria-label="Slide 2"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide-to="2"
+                aria-label="Slide 3"
+              ></button>
+            </div>
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <div
+                  class="hero-slide"
+                  style="
+                    background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=80');
+                  "
+                >
+                  <div class="hero-copy"></div>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div
+                  class="hero-slide"
+                  style="
+                    background-image: url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=80');
+                  "
+                >
+                  <div class="hero-copy"></div>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div
+                  class="hero-slide"
+                  style="
+                    background-image: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1400&q=80');
+                  "
+                >
+                  <div class="hero-copy"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="collections" class="pt-4 pb-5">
+        <div class="container">
+          <div
+            class="d-flex align-items-center justify-content-between flex-wrap mb-4 reveal"
+          >
+            <div>
+              <div class="section-title">Blog & Tutorial</div>
+              <div class="divider"></div>
+              <p class="text-secondary mb-0">
+                Panduan singkat seputar setup, perawatan, dan inspirasi rumah/toko.
+              </p>
+            </div>
+          </div>
+
+          <div class="row row-cols-2 g-3 g-md-4">
+            <div class="col">
+              <div
+                class="card-glass blog-card floaty reveal"
+                data-blog-id="desk-setup"
+                role="button"
+                tabindex="0"
+              >
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="pill">Deal</span>
+                  <span class="badge rounded-pill text-bg-secondary bg-opacity-25 border border-light-subtle">
+                    <i class="bi bi-shield-check"></i>
+                  </span>
+                </div>
+                <h5 class="text-white">Tutorial beli akun via grup Telegram (rekber)</h5>
+                <div class="meta text-secondary small">
+                  <a href="#">Baca →</a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div
+                class="card-glass blog-card floaty reveal"
+                data-blog-id="audio-care"
+                role="button"
+                tabindex="0"
+              >
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="pill">Deal</span>
+                  <span class="badge rounded-pill text-bg-secondary bg-opacity-25 border border-light-subtle">
+                    <i class="bi bi-telegram"></i>
+                  </span>
+                </div>
+                <h5 class="text-white">Beli akun langsung via grup Telegram</h5>
+                <div class="meta text-secondary small"><a href="#">Baca →</a></div>
+              </div>
+            </div>
+            <div class="col">
+              <div
+                class="card-glass blog-card floaty reveal"
+                data-blog-id="home-aroma"
+                role="button"
+                tabindex="0"
+              >
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="pill">Home</span>
+                  <span
+                    class="badge rounded-pill text-bg-secondary bg-opacity-25 border border-light-subtle"
+                  >
+                    <i class="bi bi-house-heart-fill"></i>
+                  </span>
+                </div>
+                <h5 class="text-white">Aromaterapi aman untuk ruang keluarga</h5>
+                <div class="meta text-secondary small"><a href="#">Baca →</a></div>
+              </div>
+            </div>
+            <div class="col">
+              <div
+                class="card-glass blog-card floaty reveal"
+                data-blog-id="wellness-routine"
+                role="button"
+                tabindex="0"
+              >
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="pill">Wellness</span>
+                  <span
+                    class="badge rounded-pill text-bg-secondary bg-opacity-25 border border-light-subtle"
+                  >
+                    <i class="bi bi-moon-stars-fill"></i>
+                  </span>
+                </div>
+                <h5 class="text-white">Rutinitas 10 menit sebelum tidur</h5>
+                <div class="meta text-secondary small"><a href="#">Baca →</a></div>
+              </div>
+            </div>
+            <div class="col">
+              <div
+                class="card-glass blog-card floaty reveal"
+                data-blog-id="smart-home"
+                role="button"
+                tabindex="0"
+              >
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="pill">Smart Home</span>
+                  <span
+                    class="badge rounded-pill text-bg-secondary bg-opacity-25 border border-light-subtle"
+                  >
+                    <i class="bi bi-lightbulb-fill"></i>
+                  </span>
+                </div>
+                <h5 class="text-white">Automasi lampu saat matahari terbenam</h5>
+                <div class="meta text-secondary small"><a href="#">Baca →</a></div>
+              </div>
+            </div>
+            <div class="col">
+              <div
+                class="card-glass blog-card floaty reveal"
+                data-blog-id="care-clean"
+                role="button"
+                tabindex="0"
+              >
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="pill">Care</span>
+                  <span
+                    class="badge rounded-pill text-bg-secondary bg-opacity-25 border border-light-subtle"
+                  >
+                    <i class="bi bi-stars"></i>
+                  </span>
+                </div>
+                <h5 class="text-white">Bersihkan mug keramik tanpa gores</h5>
+                <div class="meta text-secondary small"><a href="#">Baca →</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div
+        class="modal fade"
+        id="blogModal"
+        tabindex="-1"
+        aria-labelledby="blogModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content bg-dark text-light" style="background: #0c0e1e; border: 1px solid var(--line);">
+            <div class="modal-header border-0">
+              <div>
+                <span class="badge-soft mb-2 d-inline-flex align-items-center gap-2">
+                  <i class="bi bi-book-half"></i>
+                  <span id="blogModalTag">Tag</span>
+                </span>
+                <h5 class="modal-title" id="blogModalLabel">Judul blog</h5>
+              </div>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-secondary" id="blogModalContent">
+              Konten blog akan muncul di sini.
+            </div>
+            <div class="modal-footer border-0">
+              <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Tutup</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="services" class="py-5">
+        <div class="container">
+          <div
+            class="d-flex align-items-center justify-content-between flex-wrap mb-4 reveal"
+          >
+            <div>
+              <div class="section-title">Layanan store</div>
+              <div class="divider"></div>
+              <p class="text-secondary mb-0">
+                Solusi yang memudahkan belanja, retur, dan pengaturan jadwal.
+              </p>
+            </div>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card-glass reveal">
+                <div class="pill mb-3">Pickup Express</div>
+                <h5 class="text-white">Ambil pesanan dalam 2 jam</h5>
+                <p class="text-secondary">
+                  Pilih pickup instan di store terdekat. Kami siapkan rapi, tanpa antre.
+                </p>
+                <a class="text-white fw-semibold" href="#collections">Jadwalkan &rarr;</a>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card-glass reveal">
+                <div class="pill mb-3">Styling Desk</div>
+                <h5 class="text-white">Konsultasi produk gratis</h5>
+                <p class="text-secondary">
+                  Chat dengan kurator untuk rekomendasi setup kerja, hadiah, atau home
+                  refresh.
+                </p>
+                <a class="text-white fw-semibold" href="#collections"
+                  >Hubungi tim &rarr;</a
+                >
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card-glass reveal">
+                <div class="pill mb-3">Return Easy</div>
+                <h5 class="text-white">Retur fleksibel 14 hari</h5>
+                <p class="text-secondary">
+                  Label retur instan dan opsi tukar produk tanpa biaya tambahan.
+                </p>
+                <a class="text-white fw-semibold" href="#newsletter"
+                  >Baca syarat &rarr;</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="newsletter" class="py-5">
+        <div class="container">
+          <div class="card-glass p-4 p-lg-5 reveal">
+            <div class="row align-items-center">
+              <div class="col-lg-8">
+                <div class="section-title">Dapatkan update stok & rilis khusus</div>
+                <div class="divider"></div>
+                <p class="text-secondary mb-4">
+                  Kami merilis koleksi terbatas setiap Jumat. Masukkan email untuk
+                  mendapat early access, daftar harga, dan kode khusus pelanggan setia.
+                </p>
+                <form class="row g-3">
+                  <div class="col-md-8">
+                    <input
+                      type="email"
+                      class="form-control form-control-lg"
+                      placeholder="Email kamu"
+                      required
+                      style="
+                        background: rgba(255, 255, 255, 0.03);
+                        border: 1px solid var(--line);
+                        color: #fff;
+                      "
+                    />
+                  </div>
+                  <div class="col-md-4 d-grid">
+                    <button type="submit" class="btn btn-accent btn-lg">Daftar</button>
+                  </div>
+                </form>
+                <div class="text-secondary small mt-3">
+                  Tidak ada spam. Hanya kurasi dan penawaran yang relevan.
+                </div>
+              </div>
+              <div class="col-lg-4 mt-4 mt-lg-0">
+                <div
+                  class="ratio ratio-4x3 rounded"
+                  style="overflow: hidden; border: 1px solid var(--line)"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=900&q=80"
+                    alt="Store interior"
+                    style="object-fit: cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="py-5">
+        <div class="container">
+          <div
+            class="d-flex align-items-center justify-content-between flex-wrap mb-4 reveal"
+          >
+            <div>
+              <div class="section-title">FAQ singkat</div>
+              <div class="divider"></div>
+              <p class="text-secondary mb-0">
+                Pertanyaan paling sering tentang pengiriman, pembayaran, dan retur.
+              </p>
+            </div>
+          </div>
+          <div class="accordion reveal" id="faqAccordion">
+            <div
+              class="accordion-item bg-transparent text-white"
+              style="border-color: var(--line)"
+            >
+              <h2 class="accordion-header" id="faqOne">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqOneContent"
+                  aria-expanded="false"
+                  aria-controls="faqOneContent"
+                >
+                  Berapa lama pengiriman rata-rata?
+                </button>
+              </h2>
+              <div
+                id="faqOneContent"
+                class="accordion-collapse collapse"
+                aria-labelledby="faqOne"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-secondary">
+                  Pengiriman reguler 2-4 hari kerja. Area kota besar bisa tiba dalam 48
+                  jam, dan ada opsi same-day untuk produk bertanda Express.
+                </div>
+              </div>
+            </div>
+            <div
+              class="accordion-item bg-transparent text-white"
+              style="border-color: var(--line)"
+            >
+              <h2 class="accordion-header" id="faqTwo">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqTwoContent"
+                  aria-expanded="false"
+                  aria-controls="faqTwoContent"
+                >
+                  Metode pembayaran apa yang tersedia?
+                </button>
+              </h2>
+              <div
+                id="faqTwoContent"
+                class="accordion-collapse collapse"
+                aria-labelledby="faqTwo"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-secondary">
+                  Kartu debit/kredit, e-wallet populer, dan transfer bank otomatis. Semua
+                  transaksi diamankan dengan 3D Secure untuk kartu yang mendukung.
+                </div>
+              </div>
+            </div>
+            <div
+              class="accordion-item bg-transparent text-white"
+              style="border-color: var(--line)"
+            >
+              <h2 class="accordion-header" id="faqThree">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqThreeContent"
+                  aria-expanded="false"
+                  aria-controls="faqThreeContent"
+                >
+                  Bagaimana proses retur atau tukar produk?
+                </button>
+              </h2>
+              <div
+                id="faqThreeContent"
+                class="accordion-collapse collapse"
+                aria-labelledby="faqThree"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-secondary">
+                  Ajukan dari akun kamu, cetak label retur, atau pilih pickup kurir.
+                  Setelah paket kami terima, pengembalian dana diproses dalam 1-3 hari
+                  kerja.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="py-4">
+        <div
+          class="container d-flex flex-wrap justify-content-between align-items-center"
+        >
+          <div class="mb-2">© 2024 Atlas General Store</div>
+          <div class="d-flex gap-3">
+            <a class="text-secondary" href="#collections">Blog</a>
+            <a class="text-secondary" href="#services">Layanan</a>
+            <a class="text-secondary" href="#newsletter">Newsletter</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      // Data blog terpisah agar mudah diubah
+      const blogData = {
+        'desk-setup': {
+          tag: 'Deal',
+          title: 'Beli akun via grup Telegram (rekber aman)',
+          content: `
+            <p>Ikuti langkah ini untuk beli akun di grup Telegram dengan sistem rekber (rekening bersama) agar transaksi aman.</p>
+            <ul>
+              <li>1) Gabung grup resmi & cek pinned message untuk aturan rekber dan daftar admin.</li>
+              <li>2) Pilih penjual, minta bukti kepemilikan (ss login/akun) dan histori transaksi.</li>
+              <li>3) Hubungi admin rekber: kirim detail deal (akun, harga, penjual, pembeli) di satu thread.</li>
+              <li>4) Transfer ke rekening/ewallet admin rekber; jangan pernah langsung ke penjual.</li>
+              <li>5) Admin memegang dana, penjual menyerahkan akses (email/OTP/recovery).</li>
+              <li>6) Verifikasi login dan ganti kredensial (email, password, recovery, nomor) di hadapan admin.</li>
+              <li>7) Setelah aman, admin lepaskan dana ke penjual; laporkan selesai di grup.</li>
+            </ul>
+          `,
+        },
+        'audio-care': {
+          tag: 'Deal',
+          title: 'Beli akun langsung via grup Telegram',
+          content: `
+            <p>Cara beli akun langsung di grup Telegram (tanpa rekber) dengan langkah aman dan verifikasi.</p>
+            <ul>
+              <li>1) Cek reputasi penjual di grup (testimoni, pin admin).</li>
+              <li>2) Minta bukti kepemilikan real-time (video/ss login) dan histori perubahan akun.</li>
+              <li>3) Negosiasi di chat grup terbuka, hindari DM anonim.</li>
+              <li>4) Minta penjual ubah email sementara ke email kamu, bagikan OTP/backup saat serah terima.</li>
+              <li>5) Setelah login, segera ganti semua kredensial (email, password, nomor, recovery).</li>
+              <li>6) Simpan bukti chat/transfer; berhenti bila diminta data sensitif berlebihan.</li>
+            </ul>
+          `,
+        },
+        'home-aroma': {
+          tag: 'Home',
+          title: 'Aromaterapi aman untuk ruang keluarga',
+          content: `
+            <p>Pilih minyak esensial food-grade, buka ventilasi ringan, dan gunakan timer 30/30 menit agar ruangan tidak pengap.</p>
+            <ul>
+              <li>Gunakan diffuser 100–150 ml untuk ruang keluarga.</li>
+              <li>Hindari campuran peppermint di ruang anak/bayi.</li>
+              <li>Bersihkan diffuser tiap 3 hari dengan air + cuka ringan.</li>
+            </ul>
+          `,
+        },
+        'wellness-routine': {
+          tag: 'Wellness',
+          title: 'Rutinitas 10 menit sebelum tidur',
+          content: `
+            <p>Matikan layar, nyalakan lampu hangat, dan lakukan journaling singkat 3–3–3: tiga syukur, tiga pencapaian, tiga fokus besok.</p>
+            <ul>
+              <li>Tambahkan peregangan leher & bahu 2 menit.</li>
+              <li>Gunakan white noise lembut untuk menutup distraksi.</li>
+              <li>Simpan ponsel di luar kamar jika memungkinkan.</li>
+            </ul>
+          `,
+        },
+        'smart-home': {
+          tag: 'Smart Home',
+          title: 'Automasi lampu saat matahari terbenam',
+          content: `
+            <p>Pakai sensor cahaya + jadwal matahari lokal agar lampu menyala otomatis saat lux &lt; 100.</p>
+            <ul>
+              <li>Gunakan scene “welcome” untuk nyalakan lampu koridor + ruang tamu.</li>
+              <li>Set brightness 40–60% untuk hemat energi.</li>
+              <li>Aktifkan geofence agar mati otomatis ketika rumah kosong.</li>
+            </ul>
+          `,
+        },
+        'care-clean': {
+          tag: 'Care',
+          title: 'Bersihkan mug keramik tanpa gores',
+          content: `
+            <p>Rendam 15 menit dengan air hangat + 1 sdt baking soda, sikat lembut melingkar lalu bilas air hangat.</p>
+            <ul>
+              <li>Hindari sikat kasar atau logam.</li>
+              <li>Keringkan alami, jangan masukkan saat masih panas ke air dingin.</li>
+              <li>Untuk noda berat, ulangi dua kali dengan jeda 5 menit.</li>
+            </ul>
+          `,
+        },
+      }
+    </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const modalEl = document.getElementById('blogModal')
+        const modalTitle = document.getElementById('blogModalLabel')
+        const modalTag = document.getElementById('blogModalTag')
+        const modalContent = document.getElementById('blogModalContent')
+        const modal = modalEl ? new bootstrap.Modal(modalEl) : null
+
+        const openBlogModal = (id) => {
+          const data = blogData[id]
+          if (!data || !modal) return
+          modalTitle.textContent = data.title
+          modalTag.textContent = data.tag
+          modalContent.innerHTML = data.content
+          modal.show()
+        }
+
+        document.querySelectorAll('.blog-card').forEach((card) => {
+          const id = card.dataset.blogId
+          card.addEventListener('click', (event) => {
+            event.preventDefault()
+            openBlogModal(id)
+          })
+          card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault()
+              openBlogModal(id)
+            }
+          })
+        })
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible')
+                observer.unobserve(entry.target)
+              }
+            })
+          },
+          { threshold: 0.15 },
+        )
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
+
+        // Touch ripple feedback for mobile taps
+        const attachRipple = (event) => {
+          if (event.pointerType !== 'touch') return
+          const ripple = document.createElement('span')
+          ripple.className = 'touch-ripple'
+          ripple.style.left = `${event.clientX}px`
+          ripple.style.top = `${event.clientY}px`
+          document.body.appendChild(ripple)
+          ripple.addEventListener('animationend', () => ripple.remove())
+        }
+        document.addEventListener('pointerdown', attachRipple)
+      })
+    </script>
+  </body>
+</html>

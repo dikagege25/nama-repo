@@ -1,0 +1,26 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+# managed by open-wa
+**.data.json
+**.node-persist**
+**_IGNORE_**
+# end managed by open-wa
+.npm
+.local
+.cache
+.codex
+.config
+.pki
+.pm2
+.ssh
+.vscode
+.wwebjs_auth
+.wwebjs_cache
+pushData
+bot
+
+bot
+session
+express

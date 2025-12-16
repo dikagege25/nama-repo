@@ -1,0 +1,4 @@
+rm -r /session/pushData
+rm -r .wwebjs_auth
+rm -r .wwebjs_cache
+nodemon  /root/route/pushData.js
